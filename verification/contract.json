@@ -1,0 +1,8 @@
+{
+  "scope": "POP3 LIST 响应报文解析：校验 +OK 状态行、消息编号与字节数、终结符 \".\" 行及邮箱字节配额上限。",
+  "domain": "空邮箱、多邮件 LIST 响应、-ERR 响应、缺失终结符与超配额字节组合。",
+  "mutant": [
+    "total_octets > max_octets",
+    "total_octets >= max_octets"
+  ]
+}
