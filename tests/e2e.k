@@ -19,5 +19,15 @@ fn main() {
     // 03: isolated replay
     let r2 = mail_pop3::list_mailbox("+OK\n1 50\n.\n", 50);
     assert(r2.ok && r2.msg_count == 1 && r2.total_octets == 50);
+    // diagnostic coverage
+    assert(mail_pop3::pop3_diagnostic(0) == "ok");
+    assert(mail_pop3::pop3_diagnostic(1) == "pop3_err_or_missing_ok_banner");
+    assert(mail_pop3::pop3_diagnostic(2) == "malformed_or_unterminated_list");
+    assert(mail_pop3::pop3_diagnostic(3) == "mailbox_octet_quota_exceeded");
+    assert(mail_pop3::pop3_diagnostic(99) == "unknown_pop3_error");
+    assert(mail_pop3::pop3_diagnostic(-1) == "unknown_pop3_error");
+    // edge coverage
+    let e4 = mail_pop3::list_mailbox("+OK\n1 100", 1000);
+    assert(!e4.ok && e4.rc == 2);
     print("E2E OK");
 }
