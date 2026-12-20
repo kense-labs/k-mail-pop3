@@ -1,4 +1,4 @@
-namespace core;
+namespace mail_pop3_core;
 import std;
 
 fn parse_u(s: const u8[:]) -> i64 {

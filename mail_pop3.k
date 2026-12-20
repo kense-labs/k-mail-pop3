@@ -1,6 +1,6 @@
 namespace mail_pop3;
 import std;
-import .internal.core;
+import .internal.mail_pop3_core;
 
 struct Pop3List {
     ok:           bool = false,
@@ -41,7 +41,7 @@ fn list_mailbox(resp: const u8[:], max_octets: i64) -> Pop3List {
             } else {
                 var mid: i64 = 0;
                 var oct: i64 = 0;
-                if !core::parse_pair(line, mid, oct) {
+                if !mail_pop3_core::parse_pair(line, mid, oct) {
                     return Pop3List { ok: false, rc: 2, .. };
                 }
                 count += 1;
