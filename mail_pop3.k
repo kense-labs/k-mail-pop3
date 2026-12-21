@@ -9,7 +9,7 @@ struct Pop3List {
     total_octets: i64  = 0,
 }
 
-fn pop3_diagnostic(rc: i64) -> const u8[:] {
+inline fn pop3_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "pop3_err_or_missing_ok_banner"; }
     if rc == 2 { return "malformed_or_unterminated_list"; }
@@ -18,7 +18,7 @@ fn pop3_diagnostic(rc: i64) -> const u8[:] {
 }
 
 // Multi-line POP3 LIST response separated by '\n', ending with "."
-fn list_mailbox(resp: const u8[:], max_octets: i64) -> Pop3List {
+inline fn list_mailbox(resp: const u8[:], max_octets: i64) -> Pop3List {
     if max_octets < 0 || resp.len < 3 || resp[..3] != "+OK" {
         return Pop3List { ok: false, rc: 1, .. };
     }
@@ -32,7 +32,7 @@ fn list_mailbox(resp: const u8[:], max_octets: i64) -> Pop3List {
         if i == resp.len || resp[i] == 10 {
             var end = i;
             if end > start && resp[end - 1] == 13 { end -= 1; }
-            let line = resp[start..end];
+            let line = mail_pop3_core::_k_sub(resp[..], start, end);
             if line_idx == 0 {
                 // banner already checked
             } else if line == "." {
